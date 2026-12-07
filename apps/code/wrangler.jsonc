@@ -1,0 +1,13 @@
+{
+  // code.kitdino.com: a plain static site on Cloudflare Workers static assets (no Worker code, so page views are
+  // free and unlimited). The desktop installers are copied into dist/files/ before each deploy.
+  "$schema": "../web/node_modules/wrangler/config-schema.json",
+  "name": "kitdino-code",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "drop-trailing-slash"
+  },
+  "workers_dev": false,
+  "routes": [{ "pattern": "code.kitdino.com", "custom_domain": true }]
+}

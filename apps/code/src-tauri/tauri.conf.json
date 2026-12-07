@@ -1,0 +1,46 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "kitdino code",
+  "version": "0.1.0",
+  "identifier": "dev.kitdino.code",
+  "build": {
+    "frontendDist": "../dist",
+    "devUrl": "http://localhost:4330",
+    "beforeDevCommand": "corepack pnpm dev --port 4330",
+    "beforeBuildCommand": "corepack pnpm build"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "kitdino code",
+        "width": 1280,
+        "height": 860,
+        "minWidth": 360,
+        "minHeight": 520,
+        "resizable": true
+      }
+    ],
+    "security": {
+      "dangerousDisableAssetCspModification": ["style-src"],
+      "csp": "default-src 'self' ipc: http://ipc.localhost; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'; font-src 'self' data:; frame-src https://www.youtube-nocookie.com"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis", "app", "dmg"],
+    "publisher": "kitdino",
+    "shortDescription": "Free coding-interview roadmap",
+    "longDescription": "Blind 75, Core 150 and Extended 250 with explanations, hints and solutions. Works offline; your progress stays on your computer.",
+    "copyright": "kitdino. Content adapted from neetcode-gh/leetcode (MIT).",
+    "category": "Education",
+    "icon": [
+      "icons/32x32.png",
+      "icons/128x128.png",
+      "icons/128x128@2x.png",
+      "icons/icon.icns",
+      "icons/icon.ico"
+    ],
+    "windows": { "nsis": { "installMode": "currentUser" } }
+  }
+}
