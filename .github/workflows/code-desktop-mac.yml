@@ -23,7 +23,13 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: "24.23.0"
-      - run: corepack enable && pnpm install --frozen-lockfile
+          # It would look for pnpm before corepack has installed it.
+          package-manager-cache: false
+      # Install scripts stay blocked (no dependency needs one for this build); pnpm 12 in CI would otherwise fail on
+      # the skipped ones instead of warning, as it does locally.
+      - run: corepack enable && pnpm install --frozen-lockfile --filter "@kitdino/code..."
+        env:
+          pnpm_config_strict_dep_builds: "false"
       - name: Make the problem data (pinned MIT snapshot)
         run: pnpm --filter @kitdino/code data
       - uses: dtolnay/rust-toolchain@stable

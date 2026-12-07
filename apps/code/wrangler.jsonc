@@ -1,6 +1,6 @@
 {
   // code.kitdino.com: a plain static site on Cloudflare Workers static assets (no Worker code, so page views are
-  // free and unlimited). The desktop installers are copied into dist/files/ before each deploy.
+  // free and unlimited). The desktop installers are on the kitdino-code GitHub release, not here.
   "$schema": "../web/node_modules/wrangler/config-schema.json",
   "name": "kitdino-code",
   "compatibility_date": "2026-12-01",
